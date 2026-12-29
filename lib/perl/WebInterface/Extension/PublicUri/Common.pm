@@ -53,7 +53,7 @@ sub config {
     my ( $self, $attr, $default ) = @_;
     return
         exists $EXTENSION_CONFIG{PublicUri}{$attr}
-        ? $EXTENSION_CONFIG{PublicUri}
+        ? $EXTENSION_CONFIG{PublicUri}{$attr}
         : $default;
 }
 

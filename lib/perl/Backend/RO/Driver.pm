@@ -44,7 +44,7 @@ sub finalize {
 }
 
 sub basename {
-    return $_[0]{BACKEND}->basename( $_[1] );
+    return $_[0]{BACKEND}->basename( $_[1], $_[2] );
 }
 
 sub dirname {
