@@ -42,9 +42,17 @@ sub init {
 }
 
 sub handle_hook_posthandler {
-    my ( $self, $config, $params ) = @_;
-    return $self->handle_public_uri_access()
-      if $self->{cgi}->param('action') =~ /$self->{allowedpostactions}/xms;
+    my ($self) = @_;
+    my $action = $self->{cgi}->param('action') // q{};
+    my $ajax   = $self->{cgi}->param('ajax')   // q{};
+
+    # allowed: reloading the file list, and the configured actions
+    if (   ( $ajax eq 'getFileListTable' && $action eq q{} )
+        || $action =~ /$self->{allowedpostactions}/xms )
+    {
+        # like GET: map the code in the URL to the shared folder
+        return $self->handle_hook_gethandler();
+    }
     print_header_and_content( get_error_document('404 Not Found') );
     return 1;
 }
